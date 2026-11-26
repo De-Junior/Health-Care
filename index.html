@@ -141,6 +141,14 @@
       border:2px solid #fff;
       box-shadow:0 0 0 1px rgba(7,38,53,.12);
     }
+    .avatar-initials{
+      display:grid;
+      place-items:center;
+      background:var(--active);
+      color:var(--teal-ink);
+      font-size:12px;
+      font-weight:800;
+    }
     .ptext{ display:flex; flex-direction:column; line-height:1.05; }
     .pname{ font-size:13px; font-weight:700; }
     .prole{ font-size:11px; font-weight:500; color:var(--muted); margin-top:3px; }
@@ -159,6 +167,18 @@
     .hdr-icon-btn:hover{ background:var(--hover); color:var(--ink); }
     .hdr-icon-btn svg{ width:20px; height:20px; display:block; }
     /* ================= END HEADER ================= */
+
+    .api-notice{
+      margin-bottom:16px;
+      padding:10px 16px;
+      border-radius:12px;
+      background:#FFF4D6;
+      border:1px solid #F2D27A;
+      color:#6B4E00;
+      font-size:13px;
+      font-weight:600;
+    }
+    .api-notice[hidden]{ display:none; }
 
     .content{ margin-top:32px; }
 
@@ -368,7 +388,7 @@
       gap:6px;
       font-weight:700;
     }
-    .trend-icon{ width:96px; height:14px; flex:0 0 auto; }
+    .trend-icon{ width:10px; height:6px; flex:0 0 auto; }
 
     .vitals{
       margin-top:14px;
@@ -401,7 +421,7 @@
       place-items:center;
       margin-bottom:10px;
     }
-    .badge img{ width:32px; height:32px; object-fit:contain; display:block; }
+    .badge img, .badge svg{ width:32px; height:32px; object-fit:contain; display:block; }
 
     .vital .label{ font-size:14px; font-weight:700; color:#2B3A46; }
     .vital .big{ font-size:32px; font-weight:800; margin-top:6px; }
@@ -414,7 +434,7 @@
       gap:6px;
       font-weight:700;
     }
-    .vital .small img{ width:14px; height:14px; }
+    .vital .small img{ width:10px; height:6px; }
 
     .table-head{
       height:48px;
@@ -618,12 +638,16 @@
   <div class="page">
     <div class="frame">
 
+      <div id="apiNotice" class="api-notice" role="status" hidden>
+        Could not reach the patient service. Showing sample data, so most charts are empty.
+      </div>
+
       <header class="app-header">
         <div class="header-inner">
 
           <!-- keep your logo img src EXACTLY -->
           <div class="logo-slot">
-            <img src="C:\Users\Nkuna HI\Downloads\TestLogo.svg" alt="Tech.Care"/>
+            <img src="assets/tech-care-logo.svg" alt="Tech.Care"/>
           </div>
 
           <nav class="primary-nav" aria-label="Primary">
@@ -670,7 +694,7 @@
 
           <div class="header-right">
             <a class="profile" href="#" aria-label="Profile">
-              <img class="avatar" src=https://www.expertortho.co.uk/images/profile-head.webp alt="User avatar">
+              <span class="avatar avatar-initials" aria-hidden="true">JS</span>
               <div class="ptext">
                 <span class="pname">Dr. Jose Simmons</span>
                 <span class="prole">General Practitioner</span>
@@ -728,7 +752,7 @@
                         <option value="3">Last 3 months</option>
                         <option value="12">Last 12 months</option>
                       </select>
-                      <img class="select-caret" alt="" src="https://cdn-icons-png.flaticon.com/512/1067/1067374.png">
+                      <svg class="select-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                     </div>
                   </div>
                   <div class="bp-chart">
@@ -754,7 +778,7 @@
               <div class="vitals">
                 <div class="vital blue">
                   <div class="badge">
-                    <img alt="Respiratory Rate" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiHABJBu9JGvdKmPN9bLpxvl-ZwIE4YgePRA&s">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B2230" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Respiratory Rate"><path d="M12 3v9"/><path d="M12 8c-1 0-3 1-5 3-2 2-3 5-3 7 0 1.5 1 2 2.5 2s3-1 3.5-3c.4-1.5.5-3 .5-5"/><path d="M12 8c1 0 3 1 5 3 2 2 3 5 3 7 0 1.5-1 2-2.5 2s-3-1-3.5-3c-.4-1.5-.5-3-.5-5"/></svg>
                   </div>
                   <div class="label">Respiratory Rate</div>
                   <div class="big" id="rrValue">—</div>
@@ -763,7 +787,7 @@
 
                 <div class="vital pink">
                   <div class="badge">
-                    <img alt="Temperature" src="https://cdn-icons-png.flaticon.com/512/8106/8106812.png">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B2230" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Temperature"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
                   </div>
                   <div class="label">Temperature</div>
                   <div class="big" id="tempValue">—</div>
@@ -772,7 +796,7 @@
 
                 <div class="vital peach">
                   <div class="badge">
-                    <img alt="Heart Rate" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDiWJFViodVlAomGu2a1yslJIrBX1MQ9gbkA&s">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B2230" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Heart Rate"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                   </div>
                   <div class="label">Heart Rate</div>
                   <div class="big" id="hrValue">—</div>
@@ -830,6 +854,19 @@
           .replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
           .replaceAll('"',"&quot;").replaceAll("'","&#039;");
       }
+      // Used when a picture is missing or fails to load.
+      static initialsAvatar(name){
+        const initials = String(name || "?").trim().split(/\s+/).slice(0,2).map(w => w[0] || "").join("").toUpperCase() || "?";
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" fill="#D9FBF6"/><text x="48" y="48" dy=".35em" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#045b52">' + this.escape(initials) + '</text></svg>';
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+      static withFallback(img, name){
+        img.addEventListener("error", () => {
+          const fallback = Html.initialsAvatar(name);
+          if(img.src !== fallback) img.src = fallback;
+        });
+        return img;
+      }
       static formatDob(value){
         if(!value) return "—";
         const dt = new Date(value);
@@ -858,6 +895,25 @@
     }
 
     class PatientNormalizer {
+      static MONTHS = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+
+      // The API lists history newest first and gives the year separately.
+      // Charts and "latest reading" need oldest to newest, so order by year and month.
+      static monthKey(h){
+        const m = this.MONTHS.indexOf(String(h?.month || "").slice(0,3).toLowerCase());
+        const y = Number(h?.year);
+        return m >= 0 && y ? y * 12 + m : null;
+      }
+      static orderHistory(raw){
+        return raw.every(h => this.monthKey(h) !== null)
+          ? [...raw].sort((a, b) => this.monthKey(a) - this.monthKey(b))
+          : raw;
+      }
+      static monthLabel(h){
+        const month = h.month || h.date || h.period || "—";
+        return h.year ? `${String(month).slice(0,3)}, ${h.year}` : month;
+      }
+
       static normalizePatients(list){
         return list.map((p, idx) => this.normalizePatient(p, idx));
       }
@@ -868,8 +924,8 @@
         const age = p.age ?? "—";
         const profile_picture = p.profile_picture || p.profile_image || p.avatar || "https://i.pravatar.cc/200?img=47";
 
-        const diagnosis_history = (p.diagnosis_history || p.history || []).map(h => ({
-          month: h.month || h.date || h.period || "—",
+        const diagnosis_history = this.orderHistory(p.diagnosis_history || p.history || []).map(h => ({
+          month: this.monthLabel(h),
           systolic: h?.blood_pressure?.systolic?.value ?? h.systolic ?? 0,
           diastolic: h?.blood_pressure?.diastolic?.value ?? h.diastolic ?? 0,
           heart_rate: h?.heart_rate?.value ?? h.heart_rate ?? 0,
@@ -896,7 +952,7 @@
           date_of_birth: p.date_of_birth || p.dob || "",
           phone: p.phone_number || p.phone || "—",
           emergency: p.emergency_contact || p.emergency || "—",
-          insurance: p.insurance_provider || p.insurance || "—",
+          insurance: p.insurance_provider || p.insurance_type || p.insurance || "—",
           profile_picture,
           lab_results,
           diagnosis_history,
@@ -940,7 +996,7 @@
           const el = document.createElement("div");
           el.className = "patient" + (p.id === selectedId ? " active" : "");
           el.innerHTML = `
-            <img class="p-avatar" src="${p.profile_picture}" alt="${Html.escape(p.name)}" />
+            <img class="p-avatar" alt="${Html.escape(p.name)}" />
             <div class="p-meta">
               <div class="p-name">${Html.escape(p.name)}</div>
               <div class="p-sub">${Html.escape(p.gender)}, ${Html.escape(String(p.age))}</div>
@@ -951,6 +1007,9 @@
               </svg>
             </div>
           `;
+          const pic = el.querySelector(".p-avatar");
+          Html.withFallback(pic, p.name);
+          pic.src = p.profile_picture || Html.initialsAvatar(p.name);
           el.addEventListener("click", () => this.onSelect(p.id));
           this.rootEl.appendChild(el);
         });
@@ -975,7 +1034,9 @@
           return;
         }
 
-        this.picEl.src = patient.profile_picture;
+        this.picEl.onerror = () => { const f = Html.initialsAvatar(patient.name); if(this.picEl.src !== f) this.picEl.src = f; };
+        this.picEl.src = patient.profile_picture || Html.initialsAvatar(patient.name);
+        this.picEl.alt = patient.name;
         this.nameEl.textContent = patient.name;
 
         this.infoEl.innerHTML = `
@@ -1001,11 +1062,12 @@
 
       #iconGender(gender){
         const g = String(gender || "").toLowerCase();
-        const src = g.startsWith("m") ? "https://cdn-icons-png.flaticon.com/512/6146/6146433.png" : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF4U2wDb129u96Fxgy9Nh7NxK94p4J59J3Xw&s";
-        return `<img src="${src}" alt="">`;
+        return g.startsWith("m")
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#425563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg>`
+          : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#425563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v8M9 18h6"/></svg>`;
       }
-      #iconPhone(){ return `<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAg4IDrFwe_1I6T84nZk-BKweJVYUxuCBk3Q&s" alt="">`; }
-      #iconInsurance(){ return `<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwGZ6Eu3ggBfNsNH3JDM_y-hIaoLQkMiC_5A&s" alt="">`; }
+      #iconPhone(){ return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#425563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`; }
+      #iconInsurance(){ return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#425563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>`; }
 
       #iconCalendar(){ return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 3v3M17 3v3" stroke="#425563" stroke-width="2" stroke-linecap="round"/><path d="M4 8h16" stroke="#425563" stroke-width="2" stroke-linecap="round"/><path d="M6 6h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" stroke="#425563" stroke-width="2"/></svg>`; }
       #iconEmergency(){ return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z" stroke="#425563" stroke-width="2"/><path d="M12 8v5" stroke="#425563" stroke-width="2" stroke-linecap="round"/><path d="M12 17h.01" stroke="#425563" stroke-width="3" stroke-linecap="round"/></svg>`; }
@@ -1172,10 +1234,10 @@
 
       #noteWithArrow(note){
         if(note === "Higher than Average"){
-          return `<img class="trend-icon" alt="" src="ArrowUp%20(1).svg"> ${note}`;
+          return `<img class="trend-icon" alt="" src="assets/arrow-up.svg"> ${note}`;
         }
         if(note === "Lower than Average"){
-          return `<img class="trend-icon" alt="" src="ArrowDown%20(1).svg"> ${note}`;
+          return `<img class="trend-icon" alt="" src="assets/arrow-down.svg"> ${note}`;
         }
         return Html.escape(note);
       }
@@ -1267,6 +1329,7 @@
           return await this.apiClient.fetchPatients();
         }catch(err){
           console.warn("API failed, using fallback:", err.message);
+          document.querySelector("#apiNotice").hidden = false;
           return this.fallbackPatients;
         }
       }
